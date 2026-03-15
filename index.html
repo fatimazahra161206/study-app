@@ -1,0 +1,1070 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeForge — Forge Your Problem-Solving Instinct</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* ─── PASTE OF main.css ─── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0812;--bg2:#0f0d1a;--surface:#141228;--surface2:#1c1938;--surface3:#231f45;
+  --border:rgba(139,92,246,0.12);--border2:rgba(139,92,246,0.25);--border3:rgba(139,92,246,0.45);
+  --violet:#8b5cf6;--violet-l:#a78bfa;--violet-ll:#c4b5fd;--violet-d:#6d28d9;
+  --rose:#f43f8e;--rose-l:#fb7db9;--rose-d:#be185d;
+  --cyan:#22d3ee;--cyan-l:#67e8f9;--amber:#fbbf24;
+  --text:#f1eeff;--text2:#c4b5fd;--muted:#7c6fab;--dim:#3d3560;
+  --grad-primary:linear-gradient(135deg,#8b5cf6,#f43f8e);
+  --grad-subtle:linear-gradient(135deg,rgba(139,92,246,0.15),rgba(244,63,142,0.08));
+  --radius-sm:6px;--radius-md:10px;--radius-lg:16px;--radius-xl:24px;
+}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:'Outfit',sans-serif;overflow-x:hidden;min-height:100vh}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:var(--bg)}::-webkit-scrollbar-thumb{background:var(--violet-d);border-radius:2px}
+.app{display:flex;min-height:100vh}
+.sidebar{width:240px;flex-shrink:0;background:var(--bg2);border-right:1px solid var(--border);display:flex;flex-direction:column;position:fixed;top:0;bottom:0;left:0;z-index:50}
+.sidebar-logo{padding:1.4rem 1.4rem 1rem;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--border);text-decoration:none}
+.logo-icon{width:34px;height:34px;background:var(--grad-primary);border-radius:9px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.logo-name{font-size:17px;font-weight:800;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;letter-spacing:-0.5px}
+.sidebar-section-label{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);padding:.7rem 1.4rem .3rem;font-weight:600}
+.sidebar-nav{flex:1;padding:0 .6rem;overflow-y:auto}
+.nav-item{display:flex;align-items:center;gap:9px;padding:.58rem .75rem;border-radius:var(--radius-md);color:var(--muted);font-size:13.5px;font-weight:500;cursor:pointer;transition:all .18s;margin-bottom:2px;text-decoration:none;position:relative;border:1px solid transparent}
+.nav-item:hover{color:var(--violet-l);background:rgba(139,92,246,.08)}
+.nav-item.active{color:var(--violet-ll);background:rgba(139,92,246,.15);border-color:var(--border2)}
+.nav-item.active::before{content:'';position:absolute;left:0;top:20%;bottom:20%;width:2px;background:var(--grad-primary);border-radius:1px}
+.nav-item svg{width:16px;height:16px;flex-shrink:0}
+.nav-badge{margin-left:auto;background:var(--grad-primary);color:white;font-size:10px;font-weight:700;padding:2px 7px;border-radius:100px}
+.nav-badge.live{background:linear-gradient(135deg,#22d3ee,#8b5cf6);animation:pulseBadge 2s infinite}
+@keyframes pulseBadge{0%,100%{opacity:1}50%{opacity:.6}}
+.sidebar-footer{padding:.9rem .6rem;border-top:1px solid var(--border)}
+.user-card{display:flex;align-items:center;gap:9px;padding:.6rem .75rem;border-radius:var(--radius-md);cursor:pointer;transition:background .2s}
+.user-card:hover{background:rgba(139,92,246,.08)}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;flex-shrink:0;color:white}
+.avatar.lg{width:52px;height:52px;font-size:18px}
+.user-name{font-size:13px;font-weight:600;color:var(--text);line-height:1.2}
+.user-rank{font-size:11px;color:var(--violet-l)}
+.main{margin-left:240px;flex:1;min-height:100vh}
+.page{display:none}.page.active{display:block}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(10,8,18,.85);backdrop-filter:blur(20px);border-bottom:1px solid var(--border);padding:.85rem 2rem;display:flex;align-items:center;gap:1rem}
+.topbar-title{font-size:16px;font-weight:700;color:var(--text);flex:1}
+.search-bar{display:flex;align-items:center;gap:8px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-md);padding:.5rem 1rem;width:260px;transition:border-color .2s}
+.search-bar:focus-within{border-color:var(--border2)}
+.search-bar input{background:none;border:none;outline:none;color:var(--text);font-family:'Outfit',sans-serif;font-size:13px;flex:1}
+.search-bar input::placeholder{color:var(--muted)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:.55rem 1.1rem;border-radius:var(--radius-md);font-family:'Outfit',sans-serif;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .2s;text-decoration:none;white-space:nowrap}
+.btn-primary{background:var(--grad-primary);color:white;box-shadow:0 4px 20px rgba(139,92,246,.25)}
+.btn-primary:hover{transform:translateY(-1px);box-shadow:0 8px 28px rgba(139,92,246,.4)}
+.btn-secondary{background:var(--surface2);color:var(--violet-l);border:1px solid var(--border2)}
+.btn-secondary:hover{background:var(--surface3)}
+.btn-ghost{background:transparent;color:var(--muted);border:1px solid var(--border)}
+.btn-ghost:hover{color:var(--text);border-color:var(--border2);background:var(--surface)}
+.btn-sm{padding:.35rem .8rem;font-size:12px}.btn-lg{padding:.85rem 2rem;font-size:15px}
+.btn svg{width:15px;height:15px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);transition:border-color .2s}
+.card:hover{border-color:var(--border2)}
+.card-glow{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:100px;font-size:11px;font-weight:600;letter-spacing:.02em}
+.badge-easy{background:rgba(34,211,238,.12);color:var(--cyan);border:1px solid rgba(34,211,238,.25)}
+.badge-medium{background:rgba(251,191,36,.12);color:var(--amber);border:1px solid rgba(251,191,36,.25)}
+.badge-hard{background:rgba(244,63,142,.12);color:var(--rose);border:1px solid rgba(244,63,142,.25)}
+.badge-expert{background:rgba(139,92,246,.15);color:var(--violet-l);border:1px solid var(--border2)}
+.badge-tag{background:rgba(139,92,246,.08);color:var(--muted);border:1px solid var(--border);font-size:10px;padding:2px 8px}
+.badge-live{background:rgba(244,63,142,.12);color:var(--rose-l);border:1px solid rgba(244,63,142,.25);animation:pulseBadge 2s infinite}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.stat-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem 1.4rem;transition:border-color .2s}
+.stat-card:hover{border-color:var(--border2)}
+.stat-label{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-bottom:.5rem}
+.stat-value{font-size:26px;font-weight:800;line-height:1;margin-bottom:.25rem}
+.stat-value.violet{background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.stat-sub{font-size:11px;color:var(--muted)}
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:.75rem 1rem;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--border);white-space:nowrap}
+td{padding:.8rem 1rem;font-size:13.5px;border-bottom:1px solid rgba(139,92,246,.06);vertical-align:middle}
+tr:last-child td{border-bottom:none}
+tr:hover td{background:rgba(139,92,246,.04)}
+.td-title{font-weight:600;color:var(--text);cursor:pointer}
+.td-title:hover{color:var(--violet-l)}
+.progress-bar{height:4px;background:var(--surface3);border-radius:100px;overflow:hidden}
+.progress-fill{height:100%;background:var(--grad-primary);border-radius:100px}
+.tags{display:flex;flex-wrap:wrap;gap:5px}
+.tabs{display:flex;gap:2px;background:var(--surface2);border-radius:var(--radius-md);padding:3px}
+.tab{padding:.48rem 1rem;border-radius:8px;font-size:13px;font-weight:500;color:var(--muted);cursor:pointer;transition:all .18s;white-space:nowrap}
+.tab.active{background:var(--surface3);color:var(--violet-l);font-weight:600}
+.tab:hover:not(.active){color:var(--text2)}
+.filter-chip{padding:.32rem .9rem;border-radius:100px;font-size:12px;font-weight:500;background:var(--surface2);border:1px solid var(--border);color:var(--muted);cursor:pointer;transition:all .18s}
+.filter-chip.active,.filter-chip:hover{background:rgba(139,92,246,.15);border-color:var(--border2);color:var(--violet-l)}
+.editor-wrap{background:#0d0b1e;border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden;display:flex;flex-direction:column;height:100%}
+.editor-topbar{display:flex;align-items:center;gap:.75rem;padding:.7rem 1rem;background:var(--surface);border-bottom:1px solid var(--border)}
+.editor-dots{display:flex;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%}
+.dot-r{background:#ff5f57}.dot-y{background:#febc2e}.dot-g{background:#28c840}
+.lang-select{background:var(--surface2);border:1px solid var(--border);color:var(--violet-l);font-family:'Outfit',sans-serif;font-size:12px;font-weight:600;padding:4px 10px;border-radius:var(--radius-sm);cursor:pointer;outline:none}
+.editor-textarea{width:100%;height:100%;min-height:300px;background:none;border:none;outline:none;resize:none;font-family:'Fira Code',monospace;font-size:13px;line-height:1.8;color:#e2d9f3;caret-color:var(--violet);padding:1rem}
+.contest-card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.4rem;cursor:pointer;transition:all .2s;position:relative;overflow:hidden}
+.contest-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--grad-primary);opacity:0;transition:opacity .2s}
+.contest-card:hover{border-color:var(--border2);transform:translateY(-2px)}
+.contest-card:hover::before,.contest-card.live::before{opacity:1}
+.contest-card.live{border-color:rgba(244,63,142,.3)}
+.lb-row{display:flex;align-items:center;gap:1rem;padding:.85rem 1.2rem;border-radius:var(--radius-md);transition:background .15s}
+.lb-row:hover{background:rgba(139,92,246,.06)}
+.lb-rank{width:32px;text-align:center;font-size:13px;font-weight:700;color:var(--muted)}
+.lb-score{margin-left:auto;font-size:14px;font-weight:700;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.lb-solved{font-size:12px;color:var(--muted);min-width:60px;text-align:right}
+.divider{height:1px;background:var(--border);margin:1.25rem 0}
+.text-gradient{background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.glow-dot{width:6px;height:6px;border-radius:50%;background:var(--rose);box-shadow:0 0 6px var(--rose);display:inline-block;animation:pulseBadge 1.5s infinite}
+.solve-layout{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 53px);overflow:hidden}
+.solve-left{border-right:1px solid var(--border);overflow-y:auto;padding:1.5rem}
+.solve-right{display:flex;flex-direction:column;overflow:hidden}
+.toast{position:fixed;bottom:2rem;right:2rem;z-index:1000;background:var(--surface2);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1rem 1.5rem;display:flex;align-items:center;gap:12px;box-shadow:0 8px 32px rgba(0,0,0,.4);animation:toastIn .3s ease;max-width:360px}
+.toast-msg{font-size:13px;font-weight:500}
+.toast-sub{font-size:11px;color:var(--muted)}
+@keyframes toastIn{from{transform:translateX(100px);opacity:0}to{transform:translateX(0);opacity:1}}
+@keyframes fadeRow{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
+.profile-header{padding:2rem;background:var(--surface);border-bottom:1px solid var(--border);display:flex;gap:1.5rem;align-items:flex-start}
+.heatmap-cell{width:10px;height:10px;border-radius:2px;background:var(--surface3)}
+.heatmap-cell.h1{background:rgba(139,92,246,.3)}.heatmap-cell.h2{background:rgba(139,92,246,.55)}.heatmap-cell.h3{background:rgba(139,92,246,.8)}.heatmap-cell.h4{background:var(--violet)}
+/* Landing */
+.orb{position:absolute;border-radius:50%;filter:blur(100px);animation:float 8s infinite ease-in-out}
+.orb1{width:600px;height:600px;background:rgba(139,92,246,.12);top:-150px;left:-150px}
+.orb2{width:450px;height:450px;background:rgba(244,63,142,.09);bottom:-100px;right:-100px;animation-delay:-4s}
+.orb3{width:350px;height:350px;background:rgba(34,211,238,.05);top:40%;left:40%;animation-delay:-2s}
+@keyframes float{0%,100%{transform:translateY(0) scale(1)}50%{transform:translateY(-25px) scale(1.04)}}
+.hero-grid-bg{position:absolute;inset:0;background-image:linear-gradient(rgba(139,92,246,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(139,92,246,.05) 1px,transparent 1px);background-size:50px 50px;mask-image:radial-gradient(ellipse 70% 70% at 50% 50%,black 30%,transparent 100%)}
+.hero-anim{animation:fadeIn .8s ease both}
+.hero-anim-d1{animation:fadeIn .8s .15s ease both;opacity:0}
+.hero-anim-d2{animation:fadeIn .8s .3s ease both;opacity:0}
+.hero-anim-d3{animation:fadeIn .8s .45s ease both;opacity:0}
+@media(max-width:768px){.sidebar{display:none}.main{margin-left:0}.stat-grid{grid-template-columns:1fr 1fr}.solve-layout{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     LANDING PAGE (shown when not logged in)
+════════════════════════════════════════════ -->
+<div id="landing-page" style="min-height:100vh;position:relative;overflow:hidden;display:flex;flex-direction:column">
+
+  <!-- Orbs -->
+  <div style="position:absolute;inset:0;pointer-events:none;z-index:0">
+    <div class="orb orb1"></div>
+    <div class="orb orb2"></div>
+    <div class="orb orb3"></div>
+    <div class="hero-grid-bg"></div>
+  </div>
+
+  <!-- Landing Nav -->
+  <nav style="position:relative;z-index:10;display:flex;align-items:center;justify-content:space-between;padding:1.25rem 3rem;border-bottom:1px solid var(--border);background:rgba(10,8,18,.6);backdrop-filter:blur(20px)">
+    <div style="display:flex;align-items:center;gap:10px;text-decoration:none" class="sidebar-logo" style="border:none;padding:0">
+      <div class="logo-icon"><svg viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg" width="20" height="20"><path d="M4 7l4-4 4 4-4 4-4-4Z" fill="white"/><path d="M10 7l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="logo-name">CodeForge</span>
+    </div>
+    <div style="display:flex;gap:2.5rem">
+      <a href="#" style="font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">Problems</a>
+      <a href="#" style="font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">Contests</a>
+      <a href="#" style="font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">Leaderboard</a>
+      <a href="#" style="font-size:13px;color:var(--muted);text-decoration:none;transition:color .2s" onmouseover="this.style.color='var(--text)'" onmouseout="this.style.color='var(--muted)'">Pricing</a>
+    </div>
+    <div style="display:flex;gap:.75rem">
+      <button class="btn btn-ghost btn-sm" onclick="loginUser()">Sign in</button>
+      <button class="btn btn-primary btn-sm" onclick="loginUser()">Get started free →</button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:4rem 2rem 3rem;position:relative;z-index:5">
+    <div class="hero-anim" style="display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(139,92,246,.35);background:rgba(139,92,246,.08);color:var(--violet-l);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;padding:7px 18px;border-radius:100px;margin-bottom:2.5rem">
+      <span class="glow-dot"></span> AI-Native Competitive Programming Platform
+    </div>
+    <h1 class="hero-anim-d1" style="font-size:clamp(52px,8vw,96px);font-weight:900;line-height:.9;letter-spacing:-4px;margin-bottom:1.75rem;font-family:'Outfit',sans-serif">
+      <span style="color:var(--text);display:block">Forge Your</span>
+      <span style="background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;display:block">Problem-Solving</span>
+      <span style="display:block;-webkit-text-stroke:1.5px rgba(244,63,142,.6);color:transparent">Instinct.</span>
+    </h1>
+    <p class="hero-anim-d2" style="font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(16px,2vw,20px);color:var(--muted);max-width:560px;line-height:1.75;margin-bottom:2.75rem">
+      500+ curated problems, live rated contests, and an AI mentor that understands <em style="color:var(--text2)">how</em> you think — not just whether you got the answer.
+    </p>
+    <div class="hero-anim-d3" style="display:flex;gap:1rem;margin-bottom:4rem;flex-wrap:wrap;justify-content:center">
+      <button class="btn btn-primary btn-lg" onclick="loginUser()" style="font-size:15px;padding:.9rem 2.2rem">
+        Start Solving Free
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8H13M9 4L13 8L9 12" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+      <button class="btn btn-ghost btn-lg" style="font-size:14px;color:var(--text2);border-color:var(--border2)">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="7" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.5L11 8L6.5 10.5V5.5Z" fill="currentColor"/></svg>
+        Watch Demo
+      </button>
+    </div>
+
+    <!-- Stats strip -->
+    <div style="display:flex;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-xl);overflow:hidden;margin-bottom:5rem">
+      <div style="padding:1.2rem 2.2rem;border-right:1px solid var(--border);text-align:center">
+        <div style="font-size:28px;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">500+</div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px">Problems</div>
+      </div>
+      <div style="padding:1.2rem 2.2rem;border-right:1px solid var(--border);text-align:center">
+        <div style="font-size:28px;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">42K</div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px">Coders</div>
+      </div>
+      <div style="padding:1.2rem 2.2rem;border-right:1px solid var(--border);text-align:center">
+        <div style="font-size:28px;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">96%</div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px">Placement Rate</div>
+      </div>
+      <div style="padding:1.2rem 2.2rem;text-align:center">
+        <div style="font-size:28px;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">3.2ms</div>
+        <div style="font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:4px">Avg Judge Time</div>
+      </div>
+    </div>
+
+    <!-- Feature cards -->
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1.25rem;max-width:900px;width:100%;margin-bottom:5rem">
+      ${[
+        ['🧠','AI Mentor','Line-by-line complexity analysis. The AI explains why you\'re wrong, not just that you are.','var(--violet)'],
+        ['⚡','Live Contests','Weekly rated competitions, themed sprints, and FAANG interview simulations. Real stakes.','var(--rose)'],
+        ['🗺️','Smart Roadmap','Your path adapts in real-time based on your weakness patterns and goals.','var(--cyan)'],
+        ['📊','12 Languages','C++, Python, Java, Rust, Go, Kotlin and more — benchmark performance across all.','var(--amber)'],
+        ['🏆','Global Rankings','Compete for the top spots. Rating system inspired by competitive programming royalty.','var(--violet-l)'],
+        ['💼','FAANG-Tagged','Every problem tagged with companies that asked it. Focus your prep where it matters.','var(--rose-l)'],
+      ].map(([icon,title,desc,color])=>`
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.5rem;text-align:left;transition:all .2s;cursor:pointer" onmouseover="this.style.borderColor='var(--border2)';this.style.transform='translateY(-3px)'" onmouseout="this.style.borderColor='var(--border)';this.style.transform='translateY(0)'">
+          <div style="font-size:24px;margin-bottom:.75rem">${icon}</div>
+          <div style="font-size:15px;font-weight:700;color:var(--text);margin-bottom:.5rem">${title}</div>
+          <div style="font-size:12px;color:var(--muted);line-height:1.7">${desc}</div>
+        </div>
+      `).join('')}
+    </div>
+
+    <!-- Testimonials strip -->
+    <div style="max-width:900px;width:100%;margin-bottom:5rem">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem">What coders say</div>
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:1rem">
+        ${[
+          ['AC','Alex C.','Expert @ CF 1847','The AI spotted my exact blind spot with trees. Fixed in 3 weeks.','var(--violet)'],
+          ['SP','Sana P.','SWE @ Google','Went from 0 to Google L4 in 8 months. FAANG tagging was key.','var(--rose)'],
+          ['KL','Kevin L.','Meta intern \'25','First platform that feels like it\'s on my side, not just judging me.','var(--cyan)'],
+        ].map(([init,name,role,quote,color])=>`
+          <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:1.25rem;text-align:left">
+            <div style="font-size:13px;font-style:italic;color:var(--text2);line-height:1.7;margin-bottom:1rem;font-family:'Playfair Display',serif">"${quote}"</div>
+            <div style="display:flex;align-items:center;gap:8px">
+              <div style="width:28px;height:28px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;color:white">${init}</div>
+              <div>
+                <div style="font-size:12px;font-weight:600;color:var(--text)">${name}</div>
+                <div style="font-size:10px;color:var(--muted)">${role}</div>
+              </div>
+            </div>
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <!-- Final CTA -->
+    <div style="background:var(--surface);border:1px solid var(--border2);border-radius:var(--radius-xl);padding:3rem;max-width:600px;width:100%;position:relative;overflow:hidden">
+      <div style="position:absolute;inset:0;background:linear-gradient(135deg,rgba(139,92,246,.08),rgba(244,63,142,.05));pointer-events:none"></div>
+      <div style="position:relative;z-index:1">
+        <div style="font-size:32px;font-weight:900;letter-spacing:-1.5px;margin-bottom:.75rem">Ready to forge your instinct?</div>
+        <div style="font-size:14px;color:var(--muted);margin-bottom:2rem">Join 42,000 coders. Free forever plan available.</div>
+        <button class="btn btn-primary btn-lg" onclick="loginUser()" style="width:100%;justify-content:center;font-size:15px">
+          Create Free Account →
+        </button>
+        <div style="font-size:11px;color:var(--dim);margin-top:1rem">No credit card · Instant access · Cancel anytime</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════
+     MAIN APP (shown when logged in)
+════════════════════════════════════════════ -->
+<div id="main-app" class="app" style="display:none">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <a class="sidebar-logo" onclick="navigate('dashboard')" style="cursor:pointer">
+      <div class="logo-icon"><svg viewBox="0 0 20 20" fill="none" width="20" height="20"><path d="M4 7l4-4 4 4-4 4-4-4Z" fill="white"/><path d="M10 7l4 4-4 4" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <span class="logo-name">CodeForge</span>
+    </a>
+    <div class="sidebar-nav">
+      <div class="sidebar-section-label">Main</div>
+      <a class="nav-item active" data-page="dashboard" onclick="navigate('dashboard')">
+        <svg viewBox="0 0 16 16" fill="none"><rect x="1" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="1" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="1" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/><rect x="9" y="9" width="6" height="6" rx="1.5" stroke="currentColor" stroke-width="1.3"/></svg>
+        Dashboard
+      </a>
+      <a class="nav-item" data-page="problems" onclick="navigate('problems')">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 4h12M2 8h8M2 12h10" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Problems
+        <span class="nav-badge">500+</span>
+      </a>
+      <a class="nav-item" data-page="contests" onclick="navigate('contests')">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.3"/><path d="M8 4.5V8l2.5 1.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Contests
+        <span class="nav-badge live">● Live</span>
+      </a>
+      <a class="nav-item" data-page="leaderboard" onclick="navigate('leaderboard')">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M8 1l1.8 3.6L14 5.3l-3 2.9.7 4.1L8 10.4l-3.7 1.9.7-4.1-3-2.9 4.2-.7L8 1Z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+        Leaderboard
+      </a>
+      <div class="sidebar-section-label" style="margin-top:.5rem">Learn</div>
+      <a class="nav-item" data-page="roadmap" onclick="navigate('roadmap')">
+        <svg viewBox="0 0 16 16" fill="none"><path d="M2 3h12v10H2z" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="M5 7h6M5 10h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        My Roadmap
+      </a>
+      <a class="nav-item" data-page="profile" onclick="navigate('profile')">
+        <svg viewBox="0 0 16 16" fill="none"><circle cx="8" cy="5.5" r="3" stroke="currentColor" stroke-width="1.3"/><path d="M2 14c0-3.3 2.7-5 6-5s6 1.7 6 5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+        Profile
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <div class="user-card" onclick="navigate('profile')">
+        <div class="avatar">AC</div>
+        <div>
+          <div class="user-name">Alex Chen</div>
+          <div class="user-rank">Expert · ⭐ 1847</div>
+        </div>
+        <svg viewBox="0 0 16 16" fill="none" width="12" height="12" style="margin-left:auto;color:var(--dim)"><path d="M6 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN AREA -->
+  <main class="main">
+
+    <!-- ── DASHBOARD ── -->
+    <div id="page-dashboard" class="page active">
+      <div class="topbar">
+        <div class="topbar-title">Dashboard</div>
+        <div style="font-size:12px;color:var(--muted)">🔥 18-day streak</div>
+        <button class="btn btn-primary btn-sm" onclick="navigate('problems')">Solve a Problem →</button>
+      </div>
+      <div style="padding:2rem">
+        <!-- Welcome -->
+        <div style="margin-bottom:2rem">
+          <h2 style="font-size:22px;font-weight:800;color:var(--text);margin-bottom:.4rem">Good morning, Alex 👋</h2>
+          <p style="font-size:13px;color:var(--muted)">You're on a 18-day streak. Don't break it — solve at least one problem today.</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="stat-grid mb-4" style="margin-bottom:1.5rem">
+          <div class="stat-card">
+            <div class="stat-label">Problems Solved</div>
+            <div class="stat-value violet">234</div>
+            <div class="stat-sub">+12 this week</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Global Rank</div>
+            <div class="stat-value violet">#6</div>
+            <div class="stat-sub">↑ 2 positions</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Rating</div>
+            <div class="stat-value violet">1,847</div>
+            <div class="stat-sub">Expert tier</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-label">Contests</div>
+            <div class="stat-value violet">47</div>
+            <div class="stat-sub">Win rate: 34%</div>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:1.5rem">
+          <!-- AI Insight -->
+          <div class="card-glow" style="padding:1.5rem">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <div style="width:8px;height:8px;border-radius:50%;background:var(--violet);box-shadow:0 0 8px var(--violet)"></div>
+              <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-l)">AI Mentor Insight</span>
+            </div>
+            <p style="font-size:13px;font-style:italic;font-family:'Playfair Display',serif;color:var(--text2);line-height:1.7;margin-bottom:1.25rem">"You solve greedy problems 40% faster than average. I've noticed you skip edge cases on tree problems — let's fix that today."</p>
+            <div style="font-size:12px;font-weight:600;color:var(--muted);margin-bottom:.75rem">Recommended for you:</div>
+            <div style="display:flex;flex-direction:column;gap:.5rem">
+              ${[{id:5,title:'Binary Tree Maximum Path Sum',d:'Hard'},{id:17,title:'Course Schedule II',d:'Medium'},{id:9,title:'Merge K Sorted Lists',d:'Hard'}].map(p=>`
+                <div style="display:flex;align-items:center;gap:10px;padding:.6rem .75rem;background:var(--surface2);border-radius:var(--radius-md);cursor:pointer;transition:background .2s" onclick="openProblem(${p.id})" onmouseover="this.style.background='var(--surface3)'" onmouseout="this.style.background='var(--surface2)'">
+                  <span class="badge ${diffColor(p.d)}" style="font-size:9px">${p.d}</span>
+                  <span style="font-size:13px;color:var(--text);flex:1">${p.title}</span>
+                  <span style="color:var(--violet-l);font-size:12px">→</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <!-- Live Contest -->
+          <div class="card-glow" style="padding:1.5rem">
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:1rem">
+              <span class="glow-dot"></span>
+              <span style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--rose-l)">Live Right Now</span>
+            </div>
+            <div style="font-size:18px;font-weight:800;color:var(--text);margin-bottom:.4rem">Weekly Challenge #88</div>
+            <div style="font-size:12px;color:var(--muted);margin-bottom:1.25rem">4 problems · Mixed difficulty · 1,247 participants</div>
+            <div style="display:flex;gap:1rem;margin-bottom:1.25rem">
+              <div style="flex:1;background:var(--surface2);border-radius:var(--radius-md);padding:.75rem;text-align:center;border:1px solid var(--border)">
+                <div style="font-size:22px;font-weight:800;color:var(--rose)" id="live-timer">57:42</div>
+                <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Time Left</div>
+              </div>
+              <div style="flex:1;background:var(--surface2);border-radius:var(--radius-md);padding:.75rem;text-align:center;border:1px solid var(--border)">
+                <div style="font-size:22px;font-weight:800;color:var(--text)">1,247</div>
+                <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em">Coders</div>
+              </div>
+            </div>
+            <button class="btn btn-primary w-full" style="justify-content:center;width:100%" onclick="viewContest(1)">Join Contest Now →</button>
+          </div>
+        </div>
+
+        <!-- Progress by category -->
+        <div class="card-glow" style="padding:1.5rem;margin-bottom:1.5rem">
+          <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:1.25rem">Progress by Topic</div>
+          <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:1rem">
+            ${[
+              ['Arrays & Strings','87%'],['Dynamic Programming','62%'],
+              ['Graphs & Trees','71%'],['Binary Search','90%'],
+              ['Greedy','95%'],['Backtracking','48%'],
+              ['Math & Bit Ops','55%'],['Heap & Priority Queue','70%'],
+            ].map(([topic,pct])=>`
+              <div>
+                <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:5px">
+                  <span style="color:var(--text2)">${topic}</span>
+                  <span style="color:var(--muted)">${pct}</span>
+                </div>
+                <div class="progress-bar"><div class="progress-fill" style="width:${pct}"></div></div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROBLEMS ── -->
+    <div id="page-problems" class="page">
+      <div class="topbar">
+        <div class="topbar-title">Problems</div>
+        <div style="font-size:12px;color:var(--muted)">Solved: <span id="problems-solved-count" style="color:var(--violet-l);font-weight:600">—</span></div>
+        <div class="search-bar">
+          <svg viewBox="0 0 14 14" fill="none" width="14" height="14"><circle cx="6" cy="6" r="4.5" stroke="currentColor" stroke-width="1.3"/><path d="M10 10l2.5 2.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+          <input id="problem-search" placeholder="Search problems, tags..." oninput="CF.filters.search=this.value;renderProblems()">
+        </div>
+      </div>
+      <div style="padding:1.5rem 2rem">
+        <!-- Filters -->
+        <div style="display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1.5rem">
+          <div style="font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center">Difficulty:</div>
+          ${['All','Easy','Medium','Hard','Expert'].map(d=>`
+            <span class="filter-chip ${d==='All'?'active':''}" onclick="setFilter('difficulty','${d}',this)">${d}</span>
+          `).join('')}
+          <div style="width:1px;background:var(--border);margin:0 .25rem"></div>
+          <div style="font-size:12px;font-weight:600;color:var(--muted);display:flex;align-items:center">Status:</div>
+          ${['All','Solved','Unsolved'].map(s=>`
+            <span class="filter-chip ${s==='All'?'active':''}" onclick="setFilter('status','${s}',this)">${s}</span>
+          `).join('')}
+        </div>
+        <!-- Table -->
+        <div style="background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);overflow:hidden">
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th style="width:50px">#</th>
+                  <th>Title</th>
+                  <th>Difficulty</th>
+                  <th>Topics</th>
+                  <th>Acceptance</th>
+                  <th>Companies</th>
+                  <th style="width:80px"></th>
+                </tr>
+              </thead>
+              <tbody id="problems-tbody">
+                <tr><td colspan="7" style="text-align:center;color:var(--muted);padding:3rem">Loading problems...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── SOLVE ── -->
+    <div id="page-solve" class="page">
+      <div class="topbar" style="padding:.75rem 1.5rem">
+        <button class="btn btn-ghost btn-sm" onclick="navigate('problems')">← Back</button>
+        <div class="topbar-title" id="solve-title" style="font-size:14px"></div>
+        <button class="btn btn-ghost btn-sm" onclick="runCode()">
+          <svg viewBox="0 0 14 14" fill="none" width="12" height="12"><path d="M3 2l9 5-9 5V2Z" fill="currentColor"/></svg>
+          Run
+        </button>
+        <button class="btn btn-primary btn-sm" onclick="submitCode()">Submit</button>
+      </div>
+      <div class="solve-layout">
+        <!-- Left: problem -->
+        <div class="solve-left">
+          <div id="solve-description">Select a problem to solve.</div>
+        </div>
+        <!-- Right: editor + console -->
+        <div class="solve-right">
+          <div class="editor-topbar">
+            <div class="editor-dots">
+              <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+            </div>
+            <select class="lang-select" id="lang-select">
+              <option value="cpp">C++17</option>
+              <option value="py">Python 3</option>
+              <option value="java">Java 17</option>
+              <option value="rs">Rust</option>
+              <option value="go">Go</option>
+            </select>
+            <span style="font-size:11px;color:var(--dim);margin-left:auto">Auto-save on</span>
+          </div>
+          <textarea class="editor-textarea" id="code-editor" spellcheck="false" placeholder="// Write your solution here..."></textarea>
+          <!-- Console -->
+          <div style="border-top:1px solid var(--border)">
+            <div style="display:flex;align-items:center;gap:1rem;padding:.6rem 1rem;background:var(--surface);border-bottom:1px solid var(--border)">
+              <span style="font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)">Console</span>
+              <button class="btn btn-ghost btn-sm" onclick="runCode()">Run Code</button>
+              <button class="btn btn-sm btn-secondary" onclick="submitCode()" style="margin-left:auto">Submit →</button>
+            </div>
+            <div id="console-output" style="padding:1rem;font-family:'Fira Code',monospace;font-size:12px;line-height:1.9;color:var(--muted);min-height:120px;overflow-y:auto;background:#0a0812">
+              <span style="color:var(--dim)">// Run your code to see output here</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONTESTS ── -->
+    <div id="page-contests" class="page">
+      <div class="topbar">
+        <div class="topbar-title">Contests</div>
+        <span class="badge badge-live">● 1 Live Now</span>
+      </div>
+      <div style="padding:2rem">
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.25rem" id="contests-grid">
+          Loading...
+        </div>
+      </div>
+    </div>
+
+    <!-- ── CONTEST VIEW (dynamic) ── -->
+    <div id="page-contest-view" class="page">
+      <div id="contest-view-content">Loading...</div>
+    </div>
+
+    <!-- ── LEADERBOARD ── -->
+    <div id="page-leaderboard" class="page">
+      <div class="topbar">
+        <div class="topbar-title">Global Leaderboard</div>
+        <div class="tabs">
+          <div class="tab active">All Time</div>
+          <div class="tab">This Month</div>
+          <div class="tab">This Week</div>
+        </div>
+      </div>
+      <div style="padding:2rem">
+        <!-- Top 3 podium -->
+        <div style="display:flex;gap:1rem;justify-content:center;margin-bottom:2rem;align-items:flex-end">
+          ${[
+            {r:2,n:'Ivan P.',h:'Um_nik',c:'🇷🇺',rt:3701,h2:120},
+            {r:1,n:'Gennady K.',h:'tourist',c:'🇧🇾',rt:3979,h2:150},
+            {r:3,n:'Jiang L.',h:'jiangly',c:'🇨🇳',rt:3643,h2:100},
+          ].map(u=>`
+            <div style="flex:1;max-width:200px;text-align:center">
+              <div style="font-size:${u.r===1?'2.5rem':'1.8rem'}">${['🥇','🥈','🥉'][u.r-1]}</div>
+              <div style="width:52px;height:52px;border-radius:50%;background:var(--grad-primary);display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:700;color:white;margin:8px auto">${u.n.split(' ').map(w=>w[0]).join('')}</div>
+              <div style="font-size:13px;font-weight:700;color:var(--text)">${u.c} ${u.n}</div>
+              <div style="font-size:11px;color:var(--muted)">@${u.h}</div>
+              <div style="font-size:18px;font-weight:800;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;margin-top:4px">${u.rt.toLocaleString()}</div>
+              <div style="height:${u.h2}px;background:var(--grad-subtle);border:1px solid var(--border2);border-radius:var(--radius-md) var(--radius-md) 0 0;margin-top:8px"></div>
+            </div>
+          `).join('')}
+        </div>
+        <!-- Full list -->
+        <div class="card-glow" style="padding:.5rem">
+          <div style="display:flex;align-items:center;gap:1rem;padding:.75rem 1.2rem;border-bottom:1px solid var(--border)">
+            <div style="width:32px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">Rank</div>
+            <div style="flex:1;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)">Coder</div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);min-width:80px;text-align:right">Solved</div>
+            <div style="font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);min-width:60px;text-align:right">Rating</div>
+          </div>
+          <div id="leaderboard-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── ROADMAP ── -->
+    <div id="page-roadmap" class="page">
+      <div class="topbar">
+        <div class="topbar-title">My Roadmap</div>
+        <span style="font-size:12px;color:var(--muted)">AI-personalized path</span>
+      </div>
+      <div style="padding:2rem">
+        <div style="display:grid;grid-template-columns:280px 1fr;gap:2rem">
+          <!-- Path -->
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:1rem">Your Path</div>
+            <div style="display:flex;flex-direction:column;gap:0">
+              ${[
+                {title:'Foundations',topics:['Arrays','Strings','Hash Maps'],status:'done',pct:100},
+                {title:'Searching & Sorting',topics:['Binary Search','Quick Sort','Merge Sort'],status:'done',pct:100},
+                {title:'Two Pointers & Sliding Window',topics:['Fast/Slow','Fixed Window','Dynamic Window'],status:'current',pct:65},
+                {title:'Dynamic Programming',topics:['1D DP','2D DP','DP on Trees'],status:'locked',pct:0},
+                {title:'Graph Algorithms',topics:['BFS','DFS','Dijkstra','Union Find'],status:'locked',pct:0},
+                {title:'Advanced Data Structures',topics:['Segment Tree','Fenwick','Trie'],status:'locked',pct:0},
+                {title:'Competitive Mastery',topics:['Math','Number Theory','Game Theory'],status:'locked',pct:0},
+              ].map((step,i)=>`
+                <div style="display:flex;gap:12px">
+                  <div style="display:flex;flex-direction:column;align-items:center">
+                    <div style="width:24px;height:24px;border-radius:50%;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;
+                      ${step.status==='done'?'background:var(--cyan);color:#0a0812':step.status==='current'?'background:var(--grad-primary);color:white':'background:var(--surface3);color:var(--dim);border:1px solid var(--border)'}">
+                      ${step.status==='done'?'✓':i+1}
+                    </div>
+                    ${i<6?`<div style="width:2px;flex:1;min-height:20px;background:${step.status==='done'?'var(--cyan)':'var(--border)'};margin:3px 0"></div>`:''}
+                  </div>
+                  <div style="flex:1;padding-bottom:1.25rem">
+                    <div style="font-size:13px;font-weight:600;color:${step.status==='locked'?'var(--dim)':'var(--text)'};margin-bottom:4px">${step.title}</div>
+                    ${step.status!=='locked'?`<div class="progress-bar" style="margin-bottom:6px"><div class="progress-fill" style="width:${step.pct}%"></div></div>`:''}
+                    <div style="display:flex;gap:4px;flex-wrap:wrap">${step.topics.map(t=>`<span class="badge badge-tag" style="${step.status==='locked'?'opacity:.4':''}">${t}</span>`).join('')}</div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <!-- Current module detail -->
+          <div>
+            <div class="card-glow" style="padding:1.5rem;margin-bottom:1.5rem;border-color:var(--border2)">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:1rem">
+                <div>
+                  <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-l);margin-bottom:.5rem">Current Module</div>
+                  <div style="font-size:22px;font-weight:800;color:var(--text)">Two Pointers & Sliding Window</div>
+                </div>
+                <span class="badge badge-medium">In Progress</span>
+              </div>
+              <div class="progress-bar" style="height:6px;margin-bottom:1.25rem"><div class="progress-fill" style="width:65%"></div></div>
+              <div style="font-size:13px;color:var(--muted);line-height:1.7;margin-bottom:1.25rem">Master the two-pointer technique and its variants. These patterns appear in ~15% of all FAANG interviews and are foundational for array manipulation problems.</div>
+              <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem;margin-bottom:1.5rem">
+                ${[['8','Problems Left','var(--text)'],['65%','Completed','var(--cyan)'],['~3 days','Estimated','var(--violet-l)']].map(([v,l,c])=>`
+                  <div style="background:var(--surface2);border-radius:var(--radius-md);padding:.75rem;text-align:center;border:1px solid var(--border)">
+                    <div style="font-size:20px;font-weight:800;color:${c}">${v}</div>
+                    <div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:2px">${l}</div>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+            <!-- AI Insight -->
+            <div style="background:rgba(139,92,246,.06);border:1px solid var(--border2);border-radius:var(--radius-lg);padding:1.25rem;margin-bottom:1.5rem">
+              <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-l);margin-bottom:.75rem">🤖 AI Mentor Says</div>
+              <p style="font-size:13px;font-style:italic;font-family:'Playfair Display',serif;color:var(--text2);line-height:1.75">"You consistently solve fixed-window problems correctly but struggle when the window size is dynamic. I've reordered your next 3 problems to specifically target this gap before moving on."</p>
+            </div>
+            <!-- Next problems -->
+            <div class="card-glow" style="padding:1.5rem">
+              <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:1rem">Next Up in Module</div>
+              <div style="display:flex;flex-direction:column;gap:.75rem">
+                ${[{id:3,title:'Trapping Rain Water',d:'Hard',est:'~25 min'},{id:12,title:'Sliding Window Maximum',d:'Hard',est:'~30 min'},{id:19,title:'Jump Game II',d:'Medium',est:'~20 min'}].map((p,i)=>`
+                  <div style="display:flex;align-items:center;gap:12px;padding:.85rem 1rem;background:var(--surface2);border-radius:var(--radius-md);cursor:pointer;transition:background .2s;border:1px solid ${i===0?'var(--border2)':'var(--border)'}" onclick="openProblem(${p.id})" onmouseover="this.style.background='var(--surface3)'" onmouseout="this.style.background='var(--surface2)'">
+                    <span style="width:22px;height:22px;border-radius:50%;background:${i===0?'var(--grad-primary)':'var(--surface3)'};display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:${i===0?'white':'var(--dim)'};flex-shrink:0">${i+1}</span>
+                    <span style="flex:1;font-size:13px;color:var(--text)">${p.title}</span>
+                    <span class="badge ${diffColor(p.d)}">${p.d}</span>
+                    <span style="font-size:11px;color:var(--muted)">${p.est}</span>
+                    <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation();openProblem(${p.id})">Solve</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ── PROFILE ── -->
+    <div id="page-profile" class="page">
+      <div id="profile-content">Loading...</div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+// ─── DATA ───────────────────────────────────────
+const CF = {
+  user:{ name:'Alex Chen',handle:'alexchen',rating:1847,rank:'Expert',solved:234,streak:18,avatar:'AC',joinDate:'Jan 2024',country:'🇵🇰',bio:'CS @ FAST NUCES · ICPC Regionals 2024 · Loves graph algorithms',badges:['🏆 Contest Winner','🔥 18-day streak','⚡ Speed Solver'],stats:{easy:87,medium:112,hard:29,expert:6}},
+  isLoggedIn:false, currentPage:'landing',
+  filters:{ difficulty:'All', status:'All', search:'' },
+  activeProblem:null,
+  problems:[
+    {id:1,title:'Two Sum',difficulty:'Easy',tags:['Array','Hash Map'],solved:true,acceptance:73,submissions:1840000,companies:['Amazon','Google'],premium:false},
+    {id:2,title:'Longest Palindromic Substring',difficulty:'Medium',tags:['DP','String'],solved:true,acceptance:34,submissions:920000,companies:['Microsoft','Amazon'],premium:false},
+    {id:3,title:'Trapping Rain Water',difficulty:'Hard',tags:['Array','Two Pointers','Stack'],solved:false,acceptance:61,submissions:780000,companies:['Google','Meta'],premium:false},
+    {id:4,title:'N-Queens II',difficulty:'Hard',tags:['Backtracking'],solved:false,acceptance:72,submissions:420000,companies:['Amazon'],premium:false},
+    {id:5,title:'Binary Tree Maximum Path Sum',difficulty:'Hard',tags:['Tree','DFS','DP'],solved:true,acceptance:39,submissions:650000,companies:['Google','Airbnb'],premium:false},
+    {id:6,title:'Word Ladder',difficulty:'Hard',tags:['BFS','Hash Map','String'],solved:false,acceptance:38,submissions:560000,companies:['Amazon','LinkedIn'],premium:false},
+    {id:7,title:'Median of Two Sorted Arrays',difficulty:'Expert',tags:['Binary Search','Array'],solved:false,acceptance:38,submissions:380000,companies:['Google','Amazon'],premium:true},
+    {id:8,title:'Maximum Subarray',difficulty:'Easy',tags:['Array','DP'],solved:true,acceptance:50,submissions:1420000,companies:['Amazon','Apple'],premium:false},
+    {id:9,title:'Merge K Sorted Lists',difficulty:'Hard',tags:['Linked List','Heap'],solved:false,acceptance:47,submissions:620000,companies:['Google','Meta'],premium:false},
+    {id:10,title:'Coin Change',difficulty:'Medium',tags:['DP','BFS'],solved:true,acceptance:41,submissions:890000,companies:['Amazon','Meta'],premium:false},
+    {id:11,title:'LRU Cache',difficulty:'Medium',tags:['Hash Map','Design'],solved:false,acceptance:43,submissions:730000,companies:['Amazon','Meta'],premium:false},
+    {id:12,title:'Sliding Window Maximum',difficulty:'Hard',tags:['Array','Deque'],solved:false,acceptance:47,submissions:420000,companies:['Google'],premium:false},
+    {id:13,title:'Valid Parentheses',difficulty:'Easy',tags:['Stack','String'],solved:true,acceptance:40,submissions:1560000,companies:['Amazon','Google'],premium:false},
+    {id:14,title:'Kth Largest Element',difficulty:'Medium',tags:['Array','Heap'],solved:true,acceptance:65,submissions:780000,companies:['Facebook','Amazon'],premium:false},
+    {id:15,title:'Edit Distance',difficulty:'Hard',tags:['DP','String'],solved:false,acceptance:52,submissions:340000,companies:['Google','Lyft'],premium:false},
+    {id:16,title:'Number of Islands',difficulty:'Medium',tags:['DFS','BFS','Union Find'],solved:true,acceptance:57,submissions:1100000,companies:['Amazon','Apple'],premium:false},
+    {id:17,title:'Course Schedule II',difficulty:'Medium',tags:['Graph','Topological Sort'],solved:false,acceptance:48,submissions:540000,companies:['Facebook','Amazon'],premium:false},
+    {id:18,title:'Longest Common Subsequence',difficulty:'Medium',tags:['DP','String'],solved:true,acceptance:56,submissions:460000,companies:['Amazon','Google'],premium:false},
+    {id:19,title:'Jump Game II',difficulty:'Medium',tags:['Array','Greedy'],solved:false,acceptance:39,submissions:520000,companies:['Amazon'],premium:false},
+    {id:20,title:'Regular Expression Matching',difficulty:'Expert',tags:['DP','String'],solved:false,acceptance:28,submissions:280000,companies:['Google','Facebook'],premium:true},
+  ],
+  contests:[
+    {id:1,title:'Weekly Challenge #88',type:'Rated',status:'live',participants:1247,duration:'90 min',endTime:Date.now()+3480000,problems:4,difficulty:'Mixed',prize:'2× Rating Boost',description:'4 problems covering arrays, DP and graph algorithms. Rated for all users above 800 rating.'},
+    {id:2,title:'Graph Marathon #12',type:'Themed',status:'upcoming',participants:0,duration:'2 hours',startTime:Date.now()+7200000,problems:6,difficulty:'Hard+',prize:'500 CF Coins',description:'Deep-dive into graph algorithms — BFS, DFS, Dijkstra, Floyd-Warshall, and beyond.'},
+    {id:3,title:'Speed Round: Easy Blitz',type:'Unrated',status:'upcoming',participants:0,duration:'30 min',startTime:Date.now()+86400000,problems:8,difficulty:'Easy',prize:'Fun only',description:'8 easy problems, 30 minutes. Unrated — good for warm-up.'},
+    {id:4,title:'DP Classic Showdown',type:'Rated',status:'ended',participants:2108,duration:'2 hours',endTime:Date.now()-3600000,problems:5,difficulty:'Medium-Hard',prize:'—',description:'Classic dynamic programming problems.'},
+    {id:5,title:'FAANG Interview Sim #3',type:'Special',status:'ended',participants:834,duration:'45 min',endTime:Date.now()-86400000,problems:3,difficulty:'Medium',prize:'Pro Badge',description:'Simulated FAANG interview — 45 minutes, 3 problems.'},
+  ],
+  leaderboard:[
+    {rank:1,handle:'tourist',name:'Gennady K.',country:'🇧🇾',rating:3979,solved:1847,badge:'Legendary'},
+    {rank:2,handle:'Um_nik',name:'Ivan P.',country:'🇷🇺',rating:3701,solved:1423,badge:'Legendary'},
+    {rank:3,handle:'jiangly',name:'Jiang L.',country:'🇨🇳',rating:3643,solved:1389,badge:'Legendary'},
+    {rank:4,handle:'ecnerwala',name:'Andrew H.',country:'🇺🇸',rating:3548,solved:1302,badge:'Grandmaster'},
+    {rank:5,handle:'Petr',name:'Petr M.',country:'🇷🇺',rating:3442,solved:1187,badge:'Grandmaster'},
+    {rank:6,handle:'alexchen',name:'Alex Chen',country:'🇵🇰',rating:1847,solved:234,badge:'Expert',isMe:true},
+    {rank:7,handle:'cp_master99',name:'Liu Wei',country:'🇨🇳',rating:1832,solved:219,badge:'Expert'},
+    {rank:8,handle:'karachi_coder',name:'Hamza Ali',country:'🇵🇰',rating:1794,solved:198,badge:'Expert'},
+    {rank:9,handle:'algo_ninja',name:'Priya S.',country:'🇮🇳',rating:1756,solved:187,badge:'Specialist'},
+    {rank:10,handle:'swift_solver',name:'Kim J.',country:'🇰🇷',rating:1721,solved:176,badge:'Specialist'},
+  ],
+};
+
+// ─── UTILS ───────────────────────────────────────
+function diffColor(d){return{Easy:'badge-easy',Medium:'badge-medium',Hard:'badge-hard',Expert:'badge-expert'}[d]||'badge-easy'}
+function rankColor(r){return{Legendary:'#ff6b35',Grandmaster:'#e74c3c',Master:'#9b59b6',Expert:'var(--violet-l)',Specialist:'var(--cyan)',Pupil:'#27ae60'}[r]||'var(--muted)'}
+function formatTime(ms){if(ms<=0)return'Ended';const s=Math.floor(ms/1000),h=Math.floor(s/3600),m=Math.floor((s%3600)/60),sec=s%60;if(h>0)return`${h}h ${m}m`;return`${m}:${String(sec).padStart(2,'0')}`}
+function showToast(msg,sub,type='success'){
+  const existing=document.querySelector('.toast');if(existing)existing.remove();
+  const t=document.createElement('div');t.className=`toast`;
+  t.style.borderColor=type==='success'?'rgba(34,211,238,.4)':type==='error'?'rgba(244,63,142,.4)':'var(--border2)';
+  t.innerHTML=`<span style="font-size:20px">${type==='success'?'✓':type==='error'?'✗':'ℹ'}</span><div><div class="toast-msg">${msg}</div>${sub?`<div class="toast-sub">${sub}</div>`:''}</div><span style="margin-left:auto;cursor:pointer;color:var(--muted);font-size:18px;line-height:1" onclick="this.closest('.toast').remove()">×</span>`;
+  document.body.appendChild(t);setTimeout(()=>t?.remove(),4000);
+}
+
+// ─── ROUTER ─────────────────────────────────────
+function navigate(page, extra){
+  CF.currentPage=page;
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+page);if(pg)pg.classList.add('active');
+  const nav=document.querySelector(`[data-page="${page}"]`);if(nav)nav.classList.add('active');
+  window.scrollTo(0,0);
+  // Page-specific init
+  if(page==='problems')renderProblems();
+  if(page==='contests')renderContests();
+  if(page==='leaderboard')renderLeaderboard();
+  if(page==='profile')renderProfile();
+  if(page==='solve'&&extra){CF.activeProblem=extra;renderSolvePage(extra);}
+  if(page==='contest-view'&&extra)renderContestView(extra);
+}
+
+// ─── LOGIN ───────────────────────────────────────
+function loginUser(){
+  CF.isLoggedIn=true;
+  document.getElementById('landing-page').style.display='none';
+  document.getElementById('main-app').style.display='flex';
+  navigate('dashboard');
+  showToast('Welcome back, Alex! 👋','18-day streak active 🔥','success');
+}
+
+// ─── FILTERS ─────────────────────────────────────
+function setFilter(type,val,el){
+  CF.filters[type]=val;
+  const group=el.parentElement;
+  group.querySelectorAll('.filter-chip').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  renderProblems();
+}
+
+// ─── PROBLEMS ────────────────────────────────────
+function filteredProblems(){
+  return CF.problems.filter(p=>{
+    const matchD=CF.filters.difficulty==='All'||p.difficulty===CF.filters.difficulty;
+    const matchS=CF.filters.status==='All'||(CF.filters.status==='Solved'&&p.solved)||(CF.filters.status==='Unsolved'&&!p.solved);
+    const matchQ=!CF.filters.search||p.title.toLowerCase().includes(CF.filters.search.toLowerCase())||p.tags.some(t=>t.toLowerCase().includes(CF.filters.search.toLowerCase()));
+    return matchD&&matchS&&matchQ;
+  });
+}
+function renderProblems(){
+  const data=filteredProblems();
+  const tbody=document.getElementById('problems-tbody');if(!tbody)return;
+  const el=document.getElementById('problems-solved-count');
+  if(el)el.textContent=`${data.filter(p=>p.solved).length} / ${data.length}`;
+  if(!data.length){tbody.innerHTML=`<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:3rem">No problems match filters</td></tr>`;return;}
+  tbody.innerHTML=data.map((p,i)=>`
+    <tr style="animation:fadeRow .3s ${i*.02}s ease both;opacity:0">
+      <td style="font-size:12px;color:var(--dim)">#${p.id}</td>
+      <td><div style="display:flex;align-items:center;gap:8px">
+        <span style="color:${p.solved?'var(--cyan)':'var(--dim)'};font-size:13px">${p.solved?'✓':'○'}</span>
+        <span class="td-title" onclick="openProblem(${p.id})">${p.title}</span>
+        ${p.premium?'<span style="color:var(--amber);font-size:12px">★</span>':''}
+      </div></td>
+      <td><span class="badge ${diffColor(p.difficulty)}">${p.difficulty}</span></td>
+      <td><div class="tags">${p.tags.slice(0,2).map(t=>`<span class="badge badge-tag">${t}</span>`).join('')}${p.tags.length>2?`<span class="badge badge-tag">+${p.tags.length-2}</span>`:''}</div></td>
+      <td><div style="display:flex;align-items:center;gap:8px"><div class="progress-bar" style="width:70px"><div class="progress-fill" style="width:${p.acceptance}%"></div></div><span style="font-size:12px;color:var(--muted)">${p.acceptance}%</span></div></td>
+      <td><div class="tags">${p.companies.slice(0,2).map(c=>`<span class="badge badge-tag">${c}</span>`).join('')}</div></td>
+      <td><button class="btn btn-sm btn-secondary" onclick="openProblem(${p.id})">Solve →</button></td>
+    </tr>`).join('');
+}
+function openProblem(id){const p=CF.problems.find(x=>x.id===id);if(p)navigate('solve',p);}
+
+// ─── SOLVE ───────────────────────────────────────
+function renderSolvePage(problem){
+  const el=document.getElementById('solve-title');const desc=document.getElementById('solve-description');
+  if(!el||!desc)return;
+  el.textContent=`#${problem.id} · ${problem.title}`;
+  const ex={1:{i:'nums = [2,7,11,15], target = 9',o:'[0,1]',e:'nums[0] + nums[1] = 2 + 7 = 9'},3:{i:'height = [0,1,0,2,1,0,1,3,2,1,2,1]',o:'6',e:'6 units of rain water are trapped'},5:{i:'root = [-10,9,20,null,null,15,7]',o:'42',e:'The path 15 → 20 → 7 has sum 42'}}[problem.id]||{i:'See constraints',o:'Expected output',e:'Check examples for this problem'};
+  const descriptions={1:'Given an array of integers <code style="color:var(--violet-l);background:rgba(139,92,246,.12);padding:2px 6px;border-radius:4px">nums</code> and an integer <code style="color:var(--violet-l);background:rgba(139,92,246,.12);padding:2px 6px;border-radius:4px">target</code>, return indices of the two numbers such that they add up to target. You may assume that each input would have <strong style="color:var(--text)">exactly one solution</strong>.',3:'Given <code style="color:var(--violet-l);background:rgba(139,92,246,.12);padding:2px 6px;border-radius:4px">n</code> non-negative integers representing an elevation map where width of each bar is 1, compute how much water it can trap after raining.',5:'Given a non-empty binary tree, find the maximum path sum. A path is a sequence of nodes from some starting node to any node in the tree along parent-child connections.'};
+  desc.innerHTML=`<div style="display:flex;align-items:center;gap:6px;margin-bottom:1.5rem;flex-wrap:wrap"><span class="badge ${diffColor(problem.difficulty)}">${problem.difficulty}</span>${problem.tags.map(t=>`<span class="badge badge-tag">${t}</span>`).join('')}</div>
+<p style="font-size:14px;line-height:1.85;color:var(--text2);margin-bottom:1.5rem">${descriptions[problem.id]||'Solve this problem efficiently. Consider time and space complexity carefully before implementing.'}</p>
+<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.1rem;margin-bottom:1rem;border-left:2px solid var(--violet)">
+  <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-l);margin-bottom:.75rem">Example 1</div>
+  <div style="font-family:'Fira Code',monospace;font-size:12px;line-height:2">
+    <div><span style="color:var(--muted)">Input:  </span><span style="color:var(--cyan)">${ex.i}</span></div>
+    <div><span style="color:var(--muted)">Output: </span><span style="color:var(--rose-l)">${ex.o}</span></div>
+    <div style="color:var(--dim);font-size:11px;margin-top:.5rem">Explanation: ${ex.e}</div>
+  </div>
+</div>
+<div style="background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-md);padding:1.1rem;margin-bottom:1.5rem">
+  <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-l);margin-bottom:.75rem">Constraints</div>
+  <ul style="font-family:'Fira Code',monospace;font-size:12px;color:var(--muted);line-height:2;padding-left:1.1rem">
+    <li>2 ≤ nums.length ≤ 10<sup>4</sup></li>
+    <li>-10<sup>9</sup> ≤ nums[i] ≤ 10<sup>9</sup></li>
+    <li>Only one valid answer exists.</li>
+  </ul>
+</div>
+<div style="height:1px;background:var(--border);margin:1.25rem 0"></div>
+<div style="font-size:12px;font-weight:700;color:var(--text);margin-bottom:.75rem">Asked by</div>
+<div class="tags">${problem.companies.map(c=>`<span class="badge" style="background:rgba(244,63,142,.08);color:var(--rose-l);border:1px solid rgba(244,63,142,.2)">${c}</span>`).join('')}</div>
+<div style="margin-top:1.5rem;background:rgba(139,92,246,.06);border:1px solid var(--border2);border-radius:var(--radius-md);padding:1rem">
+  <div style="font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--violet-l);margin-bottom:.5rem">🤖 AI Hint Available</div>
+  <div style="font-size:12px;color:var(--muted);margin-bottom:.75rem">Stuck? The AI mentor can analyze your approach without spoiling the solution.</div>
+  <button class="btn btn-ghost btn-sm" onclick="showToast('AI Mentor','Think about using a hash map for O(1) lookups. What do you need to look up for each element?','info')">Get Hint</button>
+</div>`;
+  const starters={1:`class Solution {\npublic:\n    vector<int> twoSum(vector<int>& nums, int target) {\n        unordered_map<int,int> seen;\n        for (int i = 0; i < nums.size(); i++) {\n            int complement = target - nums[i];\n            if (seen.count(complement))\n                return {seen[complement], i};\n            seen[nums[i]] = i;\n        }\n        return {};\n    }\n};`,3:`class Solution {\npublic:\n    int trap(vector<int>& height) {\n        int n = height.size(), water = 0;\n        int left = 0, right = n - 1;\n        int maxL = 0, maxR = 0;\n        while (left < right) {\n            // implement two-pointer approach\n        }\n        return water;\n    }\n};`};
+  const ta=document.getElementById('code-editor');if(ta)ta.value=starters[problem.id]||`class Solution {\npublic:\n    // Write your solution here\n    \n};`;
+}
+
+function runCode(){
+  const code=document.getElementById('code-editor')?.value||'';
+  const output=document.getElementById('console-output');if(!output)return;
+  output.innerHTML=`<span style="color:var(--muted)">⚙ Compiling...</span>`;
+  setTimeout(()=>{
+    const hasReturn=code.includes('return');
+    const isBlank=code.trim().split('\n').filter(l=>!l.trim().startsWith('//')).length<5;
+    if(isBlank){output.innerHTML=`<span style="color:var(--rose)">✗ Compilation Error: incomplete solution</span>`;return;}
+    const passed=Math.min(5,Math.floor(Math.random()*2)+(hasReturn?3:1));
+    const total=5;const allPass=passed>=total;
+    output.innerHTML=`<span style="color:var(--muted)">Running ${total} test cases...\n</span>${Array.from({length:total},(_,i)=>`<span style="color:${i<passed?'var(--cyan)':'var(--rose)'}">${i<passed?'✓':'✗'} Test ${i+1}: ${i<passed?'Passed  (2ms)':'Failed — Wrong Answer'}</span>`).join('\n')}\n<span style="color:var(--dim)">──────────────────────────────────────</span>\n<span style="color:${allPass?'var(--cyan)':'var(--amber)'};font-weight:600">${allPass?'✓ All tests passed · Runtime: 84ms · Memory: 12.4MB':'⚠ '+passed+'/'+total+' tests passed'}</span>${allPass?'\n<span style="color:var(--violet-l)">🎉 Solution accepted! +15 rating points</span>':''}`;
+    if(allPass&&CF.activeProblem){CF.activeProblem.solved=true;showToast('Solution Accepted!',`${CF.activeProblem.title} · +15 rating`,'success');}
+  },1400);
+}
+function submitCode(){showToast('Submitting...','Running full test suite','info');setTimeout(runCode,500);}
+
+// ─── CONTESTS ────────────────────────────────────
+function renderContests(){
+  const container=document.getElementById('contests-grid');if(!container)return;
+  const statusOrder={live:0,upcoming:1,ended:2};
+  const sorted=[...CF.contests].sort((a,b)=>statusOrder[a.status]-statusOrder[b.status]);
+  container.innerHTML=sorted.map(c=>{
+    const isLive=c.status==='live',isUp=c.status==='upcoming';
+    const timeLeft=isLive?c.endTime-Date.now():isUp?c.startTime-Date.now():0;
+    return`<div class="contest-card ${isLive?'live':''}" onclick="viewContest(${c.id})">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.75rem">
+        <span class="badge ${isLive?'badge-live':isUp?'badge-expert':'badge-tag'}">${isLive?'<span class="glow-dot" style="width:6px;height:6px;border-radius:50%;background:var(--rose);box-shadow:0 0 6px var(--rose);display:inline-block;animation:pulseBadge 1.5s infinite"></span> Live':isUp?'Upcoming':'Ended'}</span>
+        <span class="badge badge-tag">${c.type}</span>
+      </div>
+      <h3 style="font-size:16px;font-weight:700;color:var(--text);margin-bottom:.5rem">${c.title}</h3>
+      <p style="font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:1.25rem">${c.description}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.75rem;margin-bottom:1.25rem">
+        <div style="background:var(--surface2);border-radius:var(--radius-md);padding:.75rem;border:1px solid var(--border);text-align:center">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:3px">Problems</div>
+          <div style="font-size:20px;font-weight:800;color:var(--text)">${c.problems}</div>
+        </div>
+        <div style="background:var(--surface2);border-radius:var(--radius-md);padding:.75rem;border:1px solid var(--border);text-align:center">
+          <div style="font-size:10px;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:3px">${isLive?'Time Left':isUp?'Starts In':'Participants'}</div>
+          <div style="font-size:20px;font-weight:800;color:${isLive?'var(--rose)':isUp?'var(--violet-l)':'var(--text)'}" id="ctimer-${c.id}">${isLive||isUp?formatTime(timeLeft):c.participants.toLocaleString()}</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <span style="font-size:12px;color:var(--muted)">🏆 ${c.prize}</span>
+        <button class="btn btn-sm ${isLive?'btn-primary':isUp?'btn-secondary':'btn-ghost'}" onclick="event.stopPropagation();viewContest(${c.id})">${isLive?'Join Now →':isUp?'Register':'View Results'}</button>
+      </div>
+    </div>`;
+  }).join('');
+  // Start timers
+  CF.contests.filter(c=>c.status==='live'||c.status==='upcoming').forEach(c=>{
+    const timerEl=document.getElementById(`ctimer-${c.id}`);
+    if(timerEl){
+      const iv=setInterval(()=>{
+        const end=c.status==='live'?c.endTime:c.startTime;
+        const rem=end-Date.now();
+        if(rem<=0){clearInterval(iv);timerEl.textContent='Ended';return;}
+        timerEl.textContent=formatTime(rem);
+      },1000);
+    }
+  });
+}
+
+function viewContest(id){
+  const c=CF.contests.find(x=>x.id===id);if(c)navigate('contest-view',c);
+}
+function renderContestView(contest){
+  const el=document.getElementById('contest-view-content');if(!el)return;
+  const problems=CF.problems.slice(0,contest.problems).map((p,i)=>({...p,points:[100,200,300,400,500,600][i]||100}));
+  el.innerHTML=`
+    <div class="topbar"><button class="btn btn-ghost btn-sm" onclick="navigate('contests')">← Back</button>
+    <div class="topbar-title">${contest.title}</div>
+    ${contest.status==='live'?`<div style="font-size:15px;font-weight:800;color:var(--rose)" id="cv-timer">${formatTime(contest.endTime-Date.now())}</div>`:''}
+    ${contest.status==='live'?'<button class="btn btn-primary btn-sm">🏁 Register & Compete</button>':''}</div>
+    <div style="padding:2rem">
+      <div class="card-glow" style="padding:1.5rem;margin-bottom:1.5rem">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start">
+          <div><div style="display:flex;align-items:center;gap:8px;margin-bottom:.75rem">
+            <span class="badge ${contest.status==='live'?'badge-live':contest.status==='upcoming'?'badge-expert':'badge-tag'}">${contest.status==='live'?'🔴 Live':contest.status==='upcoming'?'⏳ Upcoming':'✅ Ended'}</span>
+            <span class="badge badge-tag">${contest.type}</span></div>
+            <p style="font-size:13px;color:var(--muted);max-width:500px">${contest.description}</p></div>
+          <div style="text-align:right">
+            <div style="font-size:11px;color:var(--muted);margin-bottom:4px">Duration</div>
+            <div style="font-size:24px;font-weight:800;color:var(--text)">${contest.duration}</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:4px">🏆 ${contest.prize}</div>
+          </div>
+        </div>
+      </div>
+      <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:1rem">Problems (${contest.problems})</div>
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        ${problems.map((p,i)=>`
+          <div class="card" style="padding:1.25rem;cursor:pointer;display:flex;align-items:center;gap:1rem" onclick="openProblem(${p.id})">
+            <div style="width:30px;height:30px;background:var(--grad-primary);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:800;color:white;flex-shrink:0">${String.fromCharCode(65+i)}</div>
+            <div style="flex:1"><div style="font-weight:600;color:var(--text);margin-bottom:4px">${p.title}</div>
+            <div class="tags">${p.tags.slice(0,2).map(t=>`<span class="badge badge-tag">${t}</span>`).join('')}</div></div>
+            <span class="badge ${diffColor(p.difficulty)}">${p.difficulty}</span>
+            <span style="font-size:12px;font-weight:700;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${p.points} pts</span>
+            <button class="btn btn-sm btn-secondary" onclick="event.stopPropagation();openProblem(${p.id})">Solve →</button>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  if(contest.status==='live'){
+    const iv=setInterval(()=>{
+      const t=document.getElementById('cv-timer');if(!t)return clearInterval(iv);
+      const rem=contest.endTime-Date.now();if(rem<=0){clearInterval(iv);t.textContent='Ended';return;}
+      t.textContent=formatTime(rem);
+    },1000);
+  }
+}
+
+// ─── LEADERBOARD ─────────────────────────────────
+function renderLeaderboard(){
+  const container=document.getElementById('leaderboard-list');if(!container)return;
+  container.innerHTML=CF.leaderboard.map(u=>`
+    <div class="lb-row" style="${u.isMe?'background:rgba(139,92,246,.08);border:1px solid var(--border2);border-radius:var(--radius-md);':''}">
+      <div class="lb-rank" style="${u.rank<=3?'font-size:18px':''}">${u.rank<=3?['🥇','🥈','🥉'][u.rank-1]:u.rank}</div>
+      <div class="avatar">${u.name.split(' ').map(w=>w[0]).join('').slice(0,2)}</div>
+      <div style="flex:1">
+        <div style="font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px">${u.country} ${u.name}${u.isMe?'<span class="badge" style="background:rgba(139,92,246,.15);color:var(--violet-l);border-color:var(--border2);font-size:9px">YOU</span>':''}</div>
+        <div style="font-size:11px;color:var(--muted)">@${u.handle} · <span style="color:${rankColor(u.badge)};font-weight:600">${u.badge}</span></div>
+      </div>
+      <div class="lb-solved">${u.solved} solved</div>
+      <div class="lb-score">${u.rating.toLocaleString()}</div>
+    </div>`).join('');
+}
+
+// ─── PROFILE ─────────────────────────────────────
+function renderProfile(){
+  const u=CF.user;const pEl=document.getElementById('profile-content');if(!pEl)return;
+  const totalSolved=u.stats.easy+u.stats.medium+u.stats.hard+u.stats.expert;
+  const heatmap=Array.from({length:52*7},()=>{const r=Math.random();const c=r>.88?'h4':r>.72?'h3':r>.52?'h2':r>.36?'h1':'';return`<div class="heatmap-cell ${c}"></div>`;}).join('');
+  pEl.innerHTML=`
+    <div class="profile-header">
+      <div class="avatar lg">${u.avatar}</div>
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:10px;margin-bottom:.4rem">
+          <span style="font-size:22px;font-weight:800;color:var(--text)">${u.name}</span>
+          <span style="font-size:14px;color:var(--muted)">@${u.handle}</span><span style="font-size:18px">${u.country}</span>
+        </div>
+        <div style="font-size:13px;color:var(--muted);margin-bottom:.75rem">${u.bio}</div>
+        <div class="tags">${u.badges.map(b=>`<span class="badge badge-tag">${b}</span>`).join('')}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-size:36px;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;line-height:1">${u.rating}</div>
+        <div style="font-size:13px;color:var(--violet-l);font-weight:700;margin-bottom:4px">${u.rank}</div>
+        <div style="font-size:12px;color:var(--muted)">🔥 ${u.streak}-day streak</div>
+      </div>
+    </div>
+    <div style="padding:2rem;display:grid;grid-template-columns:280px 1fr;gap:2rem">
+      <div>
+        <div class="card-glow" style="padding:1.5rem;margin-bottom:1.25rem;text-align:center">
+          <div style="font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:1.25rem">Problems Solved</div>
+          <div style="position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:1.25rem">
+            <svg width="120" height="120" viewBox="0 0 120 120">
+              <circle cx="60" cy="60" r="48" fill="none" stroke="var(--surface3)" stroke-width="10"/>
+              <circle cx="60" cy="60" r="48" fill="none" stroke="url(#pg1)" stroke-width="10"
+                stroke-dasharray="${(totalSolved/500)*301.6} 301.6" stroke-dashoffset="75.4"
+                stroke-linecap="round" transform="rotate(-90 60 60)"/>
+              <defs><linearGradient id="pg1" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stop-color="#8b5cf6"/><stop offset="100%" stop-color="#f43f8e"/></linearGradient></defs>
+            </svg>
+            <div style="position:absolute;text-align:center">
+              <div style="font-size:22px;font-weight:900;background:var(--grad-primary);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">${totalSolved}</div>
+              <div style="font-size:10px;color:var(--muted)">solved</div>
+            </div>
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem">
+            ${[['Easy',u.stats.easy,'var(--cyan)'],['Medium',u.stats.medium,'var(--amber)'],['Hard',u.stats.hard,'var(--rose)'],['Expert',u.stats.expert,'var(--violet-l)']].map(([l,v,c])=>`
+              <div style="background:var(--surface2);border-radius:var(--radius-md);padding:.5rem;border:1px solid var(--border);text-align:center">
+                <div style="font-size:20px;font-weight:800;color:${c}">${v}</div>
+                <div style="font-size:10px;color:var(--muted)">${l}</div>
+              </div>`).join('')}
+          </div>
+        </div>
+        <div class="card-glow" style="padding:1.5rem">
+          <div style="font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:1rem">Quick Stats</div>
+          ${[['Global Rank','#6 / 42,000','var(--violet-l)'],['Contests','47 entered','var(--text2)'],['Win Rate','34%','var(--cyan)'],['Member Since','Jan 2024','var(--text2)'],['Acceptance','81.4%','var(--cyan)']].map(([k,v,c])=>`
+            <div style="display:flex;justify-content:space-between;align-items:center;padding:.6rem 0;border-bottom:1px solid var(--border)">
+              <span style="font-size:12px;color:var(--muted)">${k}</span>
+              <span style="font-size:13px;font-weight:700;color:${c}">${v}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+      <div>
+        <div class="card-glow" style="padding:1.5rem;margin-bottom:1.25rem">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem">
+            <div style="font-size:13px;font-weight:700;color:var(--text)">Activity — Past Year</div>
+            <div style="font-size:12px;color:var(--muted)">${totalSolved} submissions</div>
+          </div>
+          <div style="overflow-x:auto">
+            <div style="display:grid;grid-template-columns:repeat(52,10px);grid-template-rows:repeat(7,10px);gap:2px;min-width:max-content">${heatmap}</div>
+          </div>
+          <div style="display:flex;align-items:center;gap:4px;margin-top:.75rem;justify-content:flex-end">
+            <span style="font-size:10px;color:var(--muted)">Less</span>
+            ${['','h1','h2','h3','h4'].map(c=>`<div class="heatmap-cell ${c}"></div>`).join('')}
+            <span style="font-size:10px;color:var(--muted)">More</span>
+          </div>
+        </div>
+        <div class="card-glow" style="padding:1.5rem">
+          <div style="font-size:13px;font-weight:700;color:var(--text);margin-bottom:1rem">Recent Submissions</div>
+          ${[{t:'Two Sum',d:'Easy',s:'Accepted',when:'2h ago',l:'C++'},{t:'Coin Change',d:'Medium',s:'Accepted',when:'5h ago',l:'Python'},{t:'Binary Tree Maximum Path Sum',d:'Hard',s:'Wrong Answer',when:'1d ago',l:'C++'},{t:'Maximum Subarray',d:'Easy',s:'Accepted',when:'1d ago',l:'Java'},{t:'Number of Islands',d:'Medium',s:'Accepted',when:'2d ago',l:'C++'}].map(s=>`
+            <div style="display:flex;align-items:center;gap:10px;padding:.7rem 0;border-bottom:1px solid var(--border)">
+              <div style="width:8px;height:8px;border-radius:50%;background:${s.s==='Accepted'?'var(--cyan)':'var(--rose)'};flex-shrink:0"></div>
+              <div style="flex:1"><span style="font-size:13px;font-weight:500;color:var(--text)">${s.t}</span><span class="badge ${diffColor(s.d)}" style="margin-left:6px;font-size:9px">${s.d}</span></div>
+              <span style="font-size:11px;font-weight:700;color:${s.s==='Accepted'?'var(--cyan)':'var(--rose)'}">${s.s}</span>
+              <span class="badge badge-tag">${s.l}</span>
+              <span style="font-size:11px;color:var(--muted)">${s.when}</span>
+            </div>`).join('')}
+        </div>
+      </div>
+    </div>`;
+}
+
+// ─── LIVE TIMER (dashboard) ──────────────────────
+setInterval(()=>{
+  const el=document.getElementById('live-timer');
+  if(el){const rem=CF.contests[0].endTime-Date.now();el.textContent=rem>0?formatTime(rem):'Ended';}
+},1000);
+
+// ─── TABS ────────────────────────────────────────
+document.querySelectorAll('.tabs').forEach(tabGroup=>{
+  tabGroup.querySelectorAll('.tab').forEach(tab=>{
+    tab.addEventListener('click',()=>{tabGroup.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');});
+  });
+});
+</script>
+</body>
+</html>
